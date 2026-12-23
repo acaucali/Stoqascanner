@@ -1,0 +1,13 @@
+ALTER TABLE uploads ADD COLUMN game TEXT NOT NULL DEFAULT '';
+ALTER TABLE uploads ADD COLUMN reference_rarity TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE uploaded_files (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  upload_id INTEGER NOT NULL UNIQUE REFERENCES uploads(id),
+  original_file_name TEXT NOT NULL,
+  stored_path TEXT NOT NULL,
+  file_size_bytes INTEGER NOT NULL,
+  page_count INTEGER NOT NULL,
+  sha256 TEXT NOT NULL UNIQUE,
+  imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

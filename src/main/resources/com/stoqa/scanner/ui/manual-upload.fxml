@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.stoqa.scanner.ui.ManualUploadController" styleClass="app-shell">
+  <left><VBox styleClass="sidebar" prefWidth="235" minWidth="235" spacing="0">
+    <ImageView fitWidth="195" fitHeight="72" preserveRatio="true" smooth="true"><image><Image url="@/assets/stoqa-card-scanner-logo-black.png"/></image></ImageView>
+    <VBox spacing="9" styleClass="navigation">
+      <Label text="▦   Dashboard" styleClass="nav-item" onMouseClicked="#openDashboard"/>
+      <Label text="⌗   Nuevo escaneo" styleClass="nav-active"/>
+      <Label text="◷   Historial de cargues" styleClass="nav-item" onMouseClicked="#openUploadHistory"/>
+      <Label text="▤   Inventario de cargues" styleClass="nav-item" onMouseClicked="#openMiniInventory"/>
+    </VBox>
+    <Region VBox.vgrow="ALWAYS"/><VBox spacing="12" styleClass="sidebar-bottom"><Label text="⚙   Configuración" styleClass="nav-item"/>
+    <VBox styleClass="sidebar-promo" spacing="7"><Label text="¿Listo para crecer?" styleClass="promo-title"/><Label text="Stoqa te ayuda a gestionar tu negocio desde una sola plataforma." wrapText="true" styleClass="promo-copy"/><Hyperlink text="Conoce Stoqa →" styleClass="promo-link"/></VBox>
+    <Label text="Stoqa Card Scanner · 0.1" styleClass="sidebar-foot"/>
+  </VBox>
+  </VBox></left>
+  <center><BorderPane>
+    <top><HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14"><Label text="Stoqa Card Scanner" styleClass="topbar-title"/><Region HBox.hgrow="ALWAYS"/><Label text="●" styleClass="online-dot"/><Label text="Almacenamiento local" styleClass="connection-label"/></HBox></top>
+    <center><ScrollPane fitToWidth="true" styleClass="content-scroll"><VBox styleClass="upload-workspace">
+      <VBox spacing="5"><Label text="RECEPCIÓN DE ARCHIVO" styleClass="eyebrow"/><Label text="Nuevo escaneo" styleClass="page-title"/><Label text="Carga un PDF y define cómo clasificar las cartas antes de registrarlas." styleClass="page-subtitle"/></VBox>
+      <HBox spacing="8" alignment="CENTER_LEFT" styleClass="stepper"><Label text="1  Archivo" styleClass="step-current"/><Label text="›" styleClass="step-divider"/><Label text="2  Clasificación" styleClass="step-next"/><Label text="›" styleClass="step-divider"/><Label text="3  Confirmación" styleClass="step-next"/></HBox>
+      <VBox spacing="13" styleClass="panel"><HBox alignment="CENTER_LEFT"><VBox spacing="4"><Label text="1 · SELECCIONA EL PDF" styleClass="eyebrow"/><Label text="Documento de cartas" styleClass="panel-title"/></VBox><Region HBox.hgrow="ALWAYS"/><Label text="Máximo 100 MB" styleClass="small-muted"/></HBox>
+        <VBox fx:id="dropZone" alignment="CENTER" spacing="9" styleClass="drop-zone"><Label text="⇧" styleClass="drop-icon"/><Label text="Arrastra tu PDF aquí" styleClass="drop-title"/><Label text="o selecciónalo desde tu equipo" styleClass="small-muted"/><Button text="Elegir archivo PDF" onAction="#choosePdf" styleClass="secondary-button"/></VBox>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="file-preview"><Label text="PDF" styleClass="file-type"/><VBox spacing="4" HBox.hgrow="ALWAYS"><Label fx:id="fileName" text="Ningún archivo seleccionado" styleClass="file-name"/><Label fx:id="fileDetails" text="Selecciona un documento para ver sus datos." styleClass="small-muted"/></VBox></HBox>
+        <HBox alignment="CENTER_LEFT" spacing="12"><Button text="Elegir CSV de nombres por página" onAction="#chooseBackupNames" styleClass="secondary-button"/><Label fx:id="backupFileName" text="CSV opcional" styleClass="small-muted" wrapText="true"/></HBox>
+        <Label fx:id="validationMessage" text="Se comprobarán el tipo, tamaño y contenido del documento." styleClass="validation-note" wrapText="true"/>
+        <VBox fx:id="progressPanel" spacing="7" styleClass="progress-panel"><HBox alignment="CENTER_LEFT"><Label fx:id="progressStatus" text="Esperando archivo" styleClass="progress-status"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="progressPercent" text="0%" styleClass="progress-percent"/></HBox><ProgressBar fx:id="progressBar" progress="0" maxWidth="Infinity" styleClass="upload-progress"/></VBox>
+      </VBox>
+      <HBox spacing="16"><VBox HBox.hgrow="ALWAYS" spacing="13" styleClass="panel"><Label text="2 · JUEGO" styleClass="eyebrow"/><Label text="¿A qué juego pertenecen estas cartas?" styleClass="panel-title"/><ComboBox fx:id="gameChoice" maxWidth="Infinity" onAction="#metadataChanged" styleClass="form-combo"/><Label text="Se aplicará a todas las páginas de este cargue." styleClass="small-muted" wrapText="true"/></VBox>
+        <VBox HBox.hgrow="ALWAYS" spacing="13" styleClass="panel"><Label text="3 · RAREZA DE REFERENCIA" styleClass="eyebrow"/><Label text="Elige o escribe la rareza" styleClass="panel-title"/><ComboBox fx:id="rarityChoice" maxWidth="Infinity" onAction="#metadataChanged" styleClass="form-combo"/><Label text="Puedes usar una sugerencia o escribir una rareza personalizada." styleClass="small-muted" wrapText="true"/></VBox></HBox>
+      <HBox styleClass="upload-summary" alignment="CENTER_LEFT" spacing="12"><Label text="ⓘ" styleClass="note-icon"/><VBox spacing="3"><Label text="Privacidad local" styleClass="note-title"/><Label text="El PDF original y los datos del cargue se guardan en este equipo." styleClass="note-copy"/></VBox><Region HBox.hgrow="ALWAYS"/><Button text="Registrar cargue" onAction="#saveUpload" fx:id="saveButton" styleClass="primary-button"/></HBox>
+      <Label fx:id="resultMessage" text="" styleClass="upload-success" visible="false" managed="false" wrapText="true"/>
+    </VBox></ScrollPane></center>
+  </BorderPane></center>
+</BorderPane>

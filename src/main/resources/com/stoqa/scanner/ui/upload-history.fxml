@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.stoqa.scanner.ui.UploadHistoryController" styleClass="app-shell">
+  <left><VBox styleClass="sidebar" prefWidth="235" minWidth="235" spacing="0">
+    <ImageView fitWidth="195" fitHeight="72" preserveRatio="true" smooth="true"><image><Image url="@/assets/stoqa-card-scanner-logo-black.png"/></image></ImageView>
+    <VBox spacing="9" styleClass="navigation"><Label text="▦   Dashboard" styleClass="nav-item" onMouseClicked="#openDashboard"/><Label text="⌗   Nuevo escaneo" styleClass="nav-cta" onMouseClicked="#openManualUpload"/><Label text="◷   Historial de cargues" styleClass="nav-active"/><Label text="▤   Inventario de cargues" styleClass="nav-item" onMouseClicked="#openMiniInventory"/></VBox>
+    <Region VBox.vgrow="ALWAYS"/><VBox spacing="12" styleClass="sidebar-bottom"><Label text="⚙   Configuración" styleClass="nav-item"/><VBox styleClass="sidebar-promo" spacing="7"><Label text="¿Listo para crecer?" styleClass="promo-title"/><Label text="Stoqa te ayuda a gestionar tu negocio desde una sola plataforma." wrapText="true" styleClass="promo-copy"/><Hyperlink text="Conoce Stoqa →" styleClass="promo-link"/></VBox><Label text="Stoqa Card Scanner · 0.1" styleClass="sidebar-foot"/>
+  </VBox>
+  </VBox></left>
+  <center><BorderPane>
+    <top><HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14"><Label text="Stoqa Card Scanner" styleClass="topbar-title"/><Region HBox.hgrow="ALWAYS"/><Label text="●" styleClass="online-dot"/><Label text="Almacenamiento local" styleClass="connection-label"/><Button text="＋  Nuevo escaneo" styleClass="primary-button" onAction="#openManualUpload"/></HBox></top>
+    <center><ScrollPane fitToWidth="true" styleClass="content-scroll"><VBox spacing="22" styleClass="workspace">
+      <VBox spacing="5"><Label text="ACTIVIDAD" styleClass="eyebrow"/><Label text="Historial de cargues" styleClass="page-title"/><Label text="Consulta los archivos recibidos y las páginas pendientes de revisión." styleClass="page-subtitle"/></VBox>
+      <VBox styleClass="panel" spacing="15"><HBox alignment="CENTER_LEFT"><VBox spacing="4"><Label text="ARCHIVOS RECIBIDOS" styleClass="eyebrow"/><Label fx:id="resultCount" text="0 cargues" styleClass="panel-title"/></VBox><Region HBox.hgrow="ALWAYS"/><TextField fx:id="searchField" promptText="Buscar archivo, número o juego…" prefWidth="300" styleClass="text-field"/></HBox>
+        <HBox styleClass="table-head"><Label text="ARCHIVO" HBox.hgrow="ALWAYS"/><Label text="FECHA" prefWidth="135"/><Label text="CARTAS" prefWidth="85"/><Label text="ESTADO" prefWidth="105"/><Label text="ACCIONES" prefWidth="205"/></HBox>
+        <VBox fx:id="historyRows" spacing="0"><Label fx:id="emptyHistory" text="Todavía no hay cargues registrados." alignment="CENTER" styleClass="table-empty"/></VBox>
+      </VBox>
+    </VBox></ScrollPane></center>
+  </BorderPane></center>
+</BorderPane>

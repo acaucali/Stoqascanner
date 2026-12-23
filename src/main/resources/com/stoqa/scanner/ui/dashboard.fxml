@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.stoqa.scanner.ui.DashboardController" styleClass="app-shell">
+  <left><VBox styleClass="sidebar" prefWidth="235" minWidth="235" spacing="0">
+    <ImageView fitWidth="195" fitHeight="72" preserveRatio="true" smooth="true"><image><Image url="@/assets/stoqa-card-scanner-logo-black.png"/></image></ImageView>
+    <VBox spacing="9" styleClass="navigation">
+        <Label text="▦   Dashboard" styleClass="nav-active"/><Label text="⌗   Nuevo escaneo" styleClass="nav-cta" onMouseClicked="#openManualUpload"/><Label text="◷   Historial de cargues" styleClass="nav-item" onMouseClicked="#openUploadHistory"/><Label text="▤   Inventario de cargues" styleClass="nav-item" onMouseClicked="#openMiniInventory"/>
+    </VBox>
+    <Region VBox.vgrow="ALWAYS"/><VBox spacing="12" styleClass="sidebar-bottom"><Label text="⚙   Configuración" styleClass="nav-item"/>
+    <VBox styleClass="sidebar-promo" spacing="7"><Label text="¿Listo para crecer?" styleClass="promo-title"/><Label text="Stoqa te ayuda a gestionar tu negocio desde una sola plataforma." wrapText="true" styleClass="promo-copy"/><Hyperlink text="Conoce Stoqa →" styleClass="promo-link"/></VBox>
+    <Label text="Stoqa Card Scanner · 0.1" styleClass="sidebar-foot"/>
+  </VBox>
+  </VBox></left>
+  <center><BorderPane>
+    <top><HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14"><Label text="Stoqa Card Scanner" styleClass="topbar-title"/><Region HBox.hgrow="ALWAYS"/><Label text="●" styleClass="online-dot"/><Label text="Almacenamiento local" styleClass="connection-label"/><Button text="⚙" styleClass="icon-button"/></HBox></top>
+    <center><ScrollPane fitToWidth="true" styleClass="content-scroll"><VBox spacing="23" styleClass="workspace">
+      <HBox alignment="CENTER_LEFT"><VBox spacing="5"><Label text="PANEL GENERAL" styleClass="eyebrow"/><Label text="Dashboard" styleClass="page-title"/><Label text="Resumen de tu colección y actividad reciente." styleClass="page-subtitle"/></VBox><Region HBox.hgrow="ALWAYS"/><Button text="＋  Nuevo escaneo" styleClass="primary-button" onAction="#openManualUpload"/></HBox>
+      <GridPane hgap="16" vgap="16"><columnConstraints><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/><ColumnConstraints percentWidth="25"/></columnConstraints>
+        <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="12"><Label text="CARTAS PROCESADAS" styleClass="metric-label"/><Label fx:id="processedCards" text="0" styleClass="metric-value"/><Label text="En todos tus cargues" styleClass="metric-note"/></VBox>
+        <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="12"><Label text="CARGUES REALIZADOS" styleClass="metric-label"/><Label fx:id="uploads" text="0" styleClass="metric-value"/><Label text="Archivos registrados" styleClass="metric-note"/></VBox>
+        <VBox GridPane.columnIndex="2" styleClass="metric-card" spacing="12"><Label text="IDENTIFICADAS" styleClass="metric-label"/><Label fx:id="identifiedCards" text="0" styleClass="metric-value"/><Label text="Cartas reconocidas" styleClass="metric-note"/></VBox>
+        <VBox GridPane.columnIndex="3" styleClass="metric-card" spacing="12"><Label text="PENDIENTES DE REVISIÓN" styleClass="metric-label"/><Label fx:id="pendingCards" text="0" styleClass="metric-value"/><Label text="Requieren confirmación" styleClass="metric-note"/></VBox>
+      </GridPane>
+      <HBox spacing="16" prefHeight="265"><VBox HBox.hgrow="ALWAYS" styleClass="panel" spacing="15"><HBox alignment="CENTER_LEFT"><VBox spacing="4"><Label text="COLECCIÓN" styleClass="eyebrow"/><Label text="Distribución por juego" styleClass="panel-title"/></VBox><Region HBox.hgrow="ALWAYS"/><Label text="Desde tus cargues" styleClass="small-muted"/></HBox><VBox alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="empty-state"><Label text="▤" styleClass="empty-icon"/><Label text="Aún no hay cartas registradas" styleClass="empty-title"/><Label text="Cuando proceses tu primer archivo, aquí verás el resumen por juego." styleClass="empty-copy" wrapText="true"/></VBox></VBox>
+        <VBox prefWidth="340" styleClass="panel" spacing="12"><Label text="VALOR REFERENCIAL" styleClass="eyebrow"/><Label fx:id="referenceValue" text="\$ 0" styleClass="value-total"/><Label text="Total expresado en COP" styleClass="small-muted"/><Separator/><Label fx:id="exchangeRate" text="1 USD = 4.000 COP" styleClass="small-muted"/><HBox spacing="8" alignment="CENTER_LEFT"><TextField fx:id="exchangeRateInput" promptText="COP por USD" prefWidth="150"/><Button text="Guardar tasa" onAction="#saveExchangeRate" styleClass="secondary-button"/></HBox><Label fx:id="exchangeRateStatus" text="" styleClass="small-muted"/></VBox></HBox>
+      <VBox styleClass="panel" spacing="15"><HBox alignment="CENTER_LEFT"><VBox spacing="4"><Label text="ACTIVIDAD" styleClass="eyebrow"/><Label text="Últimos cargues" styleClass="panel-title"/></VBox><Region HBox.hgrow="ALWAYS"/><Hyperlink text="Ver historial →" onAction="#openUploadHistory" styleClass="text-link"/></HBox><HBox styleClass="table-head"><Label text="ARCHIVO" HBox.hgrow="ALWAYS"/><Label text="FECHA" prefWidth="150"/><Label text="CARTAS" prefWidth="100"/><Label text="ESTADO" prefWidth="140"/></HBox><VBox fx:id="recentUploadsRows" spacing="0"><Label fx:id="emptyUploads" text="Todavía no hay cargues. Inicia un escaneo para comenzar." alignment="CENTER" styleClass="table-empty"/></VBox></VBox>
+      <HBox styleClass="local-note" spacing="12" alignment="CENTER_LEFT"><Label text="▣" styleClass="note-icon"/><VBox spacing="3"><Label text="Tus datos permanecen en este equipo" styleClass="note-title"/><Label text="Los archivos y la base de datos se almacenan localmente." styleClass="note-copy"/></VBox></HBox>
+    </VBox></ScrollPane></center>
+  </BorderPane></center>
+</BorderPane>

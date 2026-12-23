@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.stoqa.scanner.ui.MiniInventoryController" styleClass="app-shell">
+  <left><VBox styleClass="sidebar" prefWidth="235" minWidth="235" spacing="0">
+    <ImageView fitWidth="195" fitHeight="72" preserveRatio="true" smooth="true"><image><Image url="@/assets/stoqa-card-scanner-logo-black.png"/></image></ImageView>
+    <VBox spacing="9" styleClass="navigation">
+      <Label text="▦   Dashboard" styleClass="nav-item" onMouseClicked="#openDashboard"/>
+      <Label text="⌗   Nuevo escaneo" styleClass="nav-cta" onMouseClicked="#openManualUpload"/>
+      <Label text="◷   Historial de cargues" styleClass="nav-item" onMouseClicked="#openUploadHistory"/>
+      <Label text="▤   Inventario de cargues" styleClass="nav-active"/>
+      
+    </VBox>
+    <Region VBox.vgrow="ALWAYS"/><VBox spacing="12" styleClass="sidebar-bottom"><Label text="⚙   Configuración" styleClass="nav-item"/>
+      <VBox styleClass="sidebar-promo" spacing="7"><Label text="¿Listo para crecer?" styleClass="promo-title"/><Label text="Stoqa te ayuda a gestionar tu negocio desde una sola plataforma." wrapText="true" styleClass="promo-copy"/><Hyperlink text="Conoce Stoqa →" styleClass="promo-link"/></VBox>
+      <Label text="Stoqa Card Scanner · 0.1" styleClass="sidebar-foot"/>
+    </VBox>
+  </VBox></left>
+  <center><BorderPane>
+    <top><HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14"><Label text="Stoqa Card Scanner" styleClass="topbar-title"/><Region HBox.hgrow="ALWAYS"/><Label text="●" styleClass="online-dot"/><Label text="Almacenamiento local" styleClass="connection-label"/><Button text="＋  Nuevo escaneo" styleClass="primary-button" onAction="#openManualUpload"/></HBox></top>
+    <center><ScrollPane fitToWidth="true" styleClass="content-scroll"><VBox spacing="12" styleClass="workspace">
+      <VBox spacing="5"><Label text="COLECCIÓN" styleClass="eyebrow"/><Label text="Inventario de cargues" styleClass="page-title"/><Label text="Las cartas con el mismo nombre exacto se agrupan y suman su cantidad." styleClass="page-subtitle"/></VBox>
+      <TextField fx:id="searchField" promptText="Buscar carta, código, juego, rareza o cargue" styleClass="text-field" maxWidth="Infinity"/>
+      <TabPane fx:id="inventoryTabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" styleClass="inventory-tabs">
+        <Tab text="Pendientes de identificación"><VBox spacing="12" styleClass="workspace-tab">
+          <Label fx:id="pendingCount" text="0 cartas pendientes" styleClass="panel-title"/>
+          <HBox alignment="CENTER_LEFT" spacing="10"><Label fx:id="recognitionStatus" text="" styleClass="small-muted" wrapText="true" HBox.hgrow="ALWAYS" visible="false" managed="false"/><ProgressBar fx:id="recognitionProgress" progress="0" prefWidth="250" visible="false" managed="false"/></HBox>
+          <HBox spacing="14" VBox.vgrow="ALWAYS">
+            <VBox prefWidth="390" minWidth="330" styleClass="panel" spacing="8"><Label text="PÁGINAS POR REVISAR" styleClass="eyebrow"/>
+              <TableView fx:id="pendingTable" VBox.vgrow="ALWAYS" prefHeight="390"><columns>
+                <TableColumn fx:id="pendingFileColumn" text="Archivo" prefWidth="190"/>
+                <TableColumn fx:id="pendingPageColumn" text="Pág." prefWidth="52"/>
+                <TableColumn fx:id="pendingGameColumn" text="Juego" prefWidth="115"/>
+              </columns><placeholder><Label text="No hay páginas pendientes"/></placeholder></TableView>
+            </VBox>
+            <HBox HBox.hgrow="ALWAYS" spacing="14" styleClass="panel" alignment="TOP_LEFT">
+              <VBox prefWidth="190" minWidth="165" alignment="TOP_CENTER" spacing="8"><ImageView fx:id="pagePreview" fitWidth="180" fitHeight="245" preserveRatio="true" smooth="true"/><Label fx:id="previewStatus" text="Selecciona una página para verla." wrapText="true" styleClass="small-muted"/></VBox>
+              <VBox HBox.hgrow="ALWAYS" spacing="10"><VBox spacing="4"><Label text="IDENTIFICACIÓN AUTOMÁTICA" styleClass="eyebrow"/><Label text="Datos de la carta" styleClass="panel-title"/><Label text="El OCR y el catálogo proponen los datos; puedes corregirlos antes de guardar." styleClass="small-muted" wrapText="true"/></VBox>
+                <GridPane hgap="10" vgap="8"><columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+                  <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="4"><Label text="Nombre *" styleClass="small-muted"/><TextField fx:id="nameField" promptText="Nombre de carta"/></VBox>
+                  <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="4"><Label text="Código" styleClass="small-muted"/><TextField fx:id="codeField" promptText="Código de colección"/></VBox>
+                  <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="4"><Label text="Expansión" styleClass="small-muted"/><TextField fx:id="setField" promptText="Set o expansión"/></VBox>
+                  <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="4"><Label text="Idioma" styleClass="small-muted"/><TextField fx:id="languageField" promptText="ES, EN..."/></VBox>
+                  <VBox GridPane.columnIndex="0" GridPane.rowIndex="2" spacing="4"><Label text="Rareza *" styleClass="small-muted"/><TextField fx:id="rarityField" promptText="Rareza confirmada"/></VBox>
+                  <VBox GridPane.columnIndex="1" GridPane.rowIndex="2" spacing="4"><Label text="Cantidad" styleClass="small-muted"/><TextField fx:id="quantityField" text="1"/></VBox>
+                  <VBox GridPane.columnIndex="0" GridPane.rowIndex="3" spacing="4"><Label text="Precio unitario" styleClass="small-muted"/><TextField fx:id="priceField" promptText="Opcional"/></VBox>
+                  <VBox GridPane.columnIndex="1" GridPane.rowIndex="3" spacing="4"><Label text="Moneda" styleClass="small-muted"/><ComboBox fx:id="currencyChoice" promptText="COP / USD" maxWidth="Infinity"/></VBox>
+                </GridPane>
+                <Label fx:id="ocrDiagnostics" text="El resultado bruto y su confianza aparecerán aquí." wrapText="true" maxWidth="Infinity" styleClass="small-muted"/>
+                <HBox alignment="CENTER_LEFT" spacing="10"><Button fx:id="saveButton" text="Guardar identificación" onAction="#saveIdentification" styleClass="primary-button"/><Label fx:id="reviewStatus" text="Selecciona una página para empezar." wrapText="true" styleClass="small-muted"/></HBox>
+              </VBox>
+            </HBox>
+          </HBox>
+        </VBox></Tab>
+        <Tab text="Inventario identificado"><VBox spacing="7" styleClass="workspace-tab"><VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><HBox alignment="CENTER_LEFT" spacing="10"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="CARTAS IDENTIFICADAS" styleClass="eyebrow"/><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="inventoryCount" text="0 cartas" styleClass="panel-title"/><Label text="Doble clic sobre una carta para editar sus datos." styleClass="small-muted"/></HBox></VBox><Label fx:id="inventoryActionStatus" text="" styleClass="small-muted"/><Button fx:id="updatePricesButton" text="Actualizar precios" styleClass="secondary-button"/><Button fx:id="exportInventoryButton" text="Exportar" styleClass="primary-button"/></HBox>
+          <TableView fx:id="inventoryTable" styleClass="compact-inventory-table" VBox.vgrow="ALWAYS" prefHeight="390"><columns>
+            <TableColumn fx:id="inventoryImageColumn" text="" prefWidth="48" minWidth="48" maxWidth="48"/>
+            <TableColumn fx:id="inventoryNameColumn" text="Carta" prefWidth="230"/>
+            <TableColumn fx:id="inventoryCodeColumn" text="Código" prefWidth="155" minWidth="135"/>
+            <TableColumn fx:id="inventoryGameColumn" text="Juego" prefWidth="140"/>
+            <TableColumn fx:id="inventoryRarityColumn" text="Rareza" prefWidth="105"/>
+            <TableColumn fx:id="inventoryQuantityColumn" text="Cantidad" prefWidth="75"/>
+            <TableColumn fx:id="inventoryUsdColumn" text="Precio (USD)" prefWidth="130" minWidth="120"/>
+            <TableColumn fx:id="inventoryCopColumn" text="Pesos colombianos (COP)" prefWidth="185"/>
+            <TableColumn fx:id="inventoryReviewColumn" text="Revisión" prefWidth="108" minWidth="98"/>
+            <TableColumn fx:id="inventoryActionsColumn" text="Acciones" prefWidth="225" minWidth="225"/>
+          </columns><placeholder><Label text="Aún no hay cartas identificadas"/></placeholder></TableView>
+          <HBox alignment="CENTER_RIGHT" spacing="9" styleClass="inventory-pager"><Label text="Filas por página" styleClass="small-muted"/><ComboBox fx:id="inventoryPageSize" prefWidth="82"/><Label fx:id="inventoryPageStatus" text="Sin registros" styleClass="small-muted"/><Button fx:id="inventoryPreviousPage" text="Anterior" styleClass="secondary-button"/><Button fx:id="inventoryNextPage" text="Siguiente" styleClass="secondary-button"/></HBox>
+          </VBox></VBox></Tab>
+      </TabPane>
+      <HBox styleClass="local-note" spacing="10" alignment="CENTER_LEFT"><Label text="ⓘ" styleClass="note-icon"/><Label text="El reconocimiento de texto se procesa localmente. Las impresiones que el catálogo no confirme quedan disponibles para revisar." styleClass="note-copy" wrapText="true"/></HBox>
+    </VBox></ScrollPane></center>
+  </BorderPane></center>
+</BorderPane>

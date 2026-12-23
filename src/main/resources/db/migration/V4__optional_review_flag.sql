@@ -1,0 +1,1 @@
+ALTER TABLE upload_cards ADD COLUMN review_suggested INTEGER NOT NULL DEFAULT 0;
